@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лес, который помнит - Сказочные ужасы</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+        }
+        
+        .forest-whisper {
+            background: rgba(34, 139, 34, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #228B22;
+            margin: 20px 0;
+            font-style: italic;
+            color: #90EE90;
+        }
+        
+        .ancient-text {
+            background: rgba(139, 69, 19, 0.1);
+            padding: 15px;
+            border: 1px solid #8B4513;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+            color: #D2B48C;
+        }
+        
+        .creature-description {
+            background: rgba(75, 0, 130, 0.1);
+            padding: 15px;
+            border-left: 3px solid #4B0082;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .map-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .forest-map {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            padding: 20px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            margin: 15px 0;
+            color: #90EE90;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+        
+        .ritual-steps {
+            margin: 25px 0;
+            padding-left: 20px;
+        }
+        
+        .ritual-step {
+            margin: 10px 0;
+            padding: 8px;
+            background: rgba(101, 67, 33, 0.1);
+            border-radius: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+            
+            .forest-map {
+                font-size: 0.8rem;
+                overflow-x: auto;
+            }
+        }
+        
+        .tree-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: sway 6s ease-in-out infinite;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">ЛЕС, КОТОРЫЙ ПОМНИТ</h1>
+            <div class="story-subtitle">Сказка с элементами ужаса</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: История содержит элементы древнего фольклора и мистики
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Забытая тропа</h3>
+                <p>В глубине древнего леса, куда не доходили даже отголоски цивилизации, жили существа, о которых забыли даже сказки. Лес помнил времена, когда люди приносили дары духам природы и боялись темноты. Но люди забыли старые обычаи, и лес затаил обиду.</p>
+                
+                <p>Молодая исследовательница фольклора Алиса приехала в деревню у края леса, чтобы записать старинные предания. Местные жители с опаской поглядывали на чащу.</p>
+            </div>
+
+            <div class="tree-animation">
+                <i class="fas fa-tree fa-4x" style="color: #228B22;"></i>
+                <div style="margin-top: 10px; color: #666;">Древний лес ждет... и помнит...</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Встреча с хранителем</h3>
+                <p>Старейшина деревни, дед Ефим, согласился поговорить с Алисой только после того, как она принесла в дар лесу мед и хлеб.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Дед Ефим:</span> "Лес не любит чужаков, детка. Особенно тех, кто приходит с пустыми руками и полной головой вопросов."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Алиса:</span> "Я хочу понять, сохранились ли здесь древние предания о духах леса."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Дед Ефим:</span> "Предания? Они не в книгах, детка. Они в шелесте листьев, в пении ветра. Лес сам рассказывает свои истории тем, кто умеет слушать."
+                </div>
+                
+                <p>Старик рассказал Алисе о Хранителях — древних существах, которые родились вместе с лесом и помнят каждое событие, произошедшее под их сенью.</p>
+            </div>
+
+            <div class="forest-whisper">
+                "Мы помним первый росток, пробившийся из земли. Помним первых людей, пришедших с дарами. Помним, когда они перестали приходить..."
+            </div>
+
+            <div class="story-section">
+                <h3>Первое путешествие в чащу</h3>
+                <p>Алиса решила войти в лес, несмотря на предостережения. С собой она взяла только диктофон и блокнот. Уже через hundred шагов от опушки мир изменился.</p>
+                
+                <div class="ancient-text">
+                    "Запись в полевом дневнике Алисы, день первый:<br>
+                    Лес живой в прямом смысле слова. Деревья будто следят за мной. Слышатся шепоты, но когда поворачиваюсь — никого. Воздух густой, наполненный ароматами хвои и чего-то древнего, забытого."
+                </div>
+                
+                <p>На третий день блужданий Алиса обнаружила каменный алтарь, покрытый мхом. На нем лежали свежие ягоды и цветы — кто-то продолжал древние традиции.</p>
+            </div>
+
+            <div class="map-section">
+                <h3>Карта забытых троп</h3>
+                <img src="karta.png" alt="Карта древнего леса с отмеченными тропами и важными местами">
+                <div style="margin-top: 15px; color: #888; font-size: 0.9rem;">
+                    ☻ - Алиса, ★ - важные места, ☗ - тропы
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Встреча с Лесником</h3>
+                <p>У каменного алтаря Алису ждало существо, которое она приняла сначала за высокого человека в плаще из мха и ветвей.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Существо:</span> "Ты пришла с вопросами, дитя людей. Но правильные ли вопросы ты задаешь?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Алиса:</span> "Вы... Вы один из Хранителей?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Лесник:</span> "Я — Лесник. Голос деревьев, память земли. Мы помним все, что происходило в этих местах."
+                </div>
+                
+                <p>Лесник оказался существом из плоти и древесины, его глаза светились мягким зеленым светом. Он рассказал Алисе о трех видах существ, населяющих лес:</p>
+                
+                <div class="creature-description">
+                    <strong>Хранители</strong> — древнейшие, рожденные с первыми деревьями. Помнят все.
+                </div>
+                
+                <div class="creature-description">
+                    <strong>Шептуны</strong> — духи ушедших животных и людей, нашедших приют в лесу.
+                </div>
+                
+                <div class="creature-description">
+                    <strong>Ткачи</strong> — существа, плетущие паутину времени и связей между всеми жителями леса.
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Ритуал памяти</h3>
+                <p>Лесник предложил Алисе пройти древний ритуал, чтобы понять истинную природу леса.</p>
+                
+                <div class="ritual-steps">
+                    <div class="ritual-step">1. Принести дары: ягоды, мед, пшеничные колосья</div>
+                    <div class="ritual-step">2. Произнести слова благодарности лесу</div>
+                    <div class="ritual-step">3. Прикоснуться к самому старому дереву</div>
+                    <div class="ritual-step">4. Открыть разум для голосов прошлого</div>
+                </div>
+                
+                <p>Когда Алиса выполнила все шаги, ее сознание наполнилось образами и голосами. Она увидела:</p>
+                
+                <div class="forest-whisper">
+                    "Первую человеческую семью, пришедшую сюда тысячу лет назад...<br>
+                    Радость леса, когда люди приносили дары...<br>
+                    Боль, когда дары прекратились...<br>
+                    Гнев, когда начали рубить древние деревья..."
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Темная страница</h3>
+                <p>Но среди прекрасных воспоминаний Алиса увидела и ужасные события. Лес помнил не только добро, но и зло, совершенное людьми.</p>
+                
+                <div class="ancient-text">
+                    "Запись в дневнике, день седьмой:<br>
+                    Я видела охотников, убивавших последнего лесного духа ради его рогов...<br>
+                    Видела пожар, устроенный людьми, чтобы расчистить землю...<br>
+                    Лес помнит каждую боль, каждую слезу, каждую каплю пролитой крови."
+                </div>
+                
+                <p>Лесник объяснил, что лес не мстит — он просто помнит. И те, кто входит в него с чистыми намерениями, получают защиту, а те, кто с дурными — навсегда остаются частью лесной памяти.</p>
+            </div>
+
+            <div class="story-image">
+                <img src="derevo.jpg" alt="Древнее дерево с годовыми кольцами, хранящее историю леса">
+                "Летопись леса: каждая история записана в кольцах деревьев"
+            </div>
+
+            <div class="story-section">
+                <h3>Возвращение</h3>
+                <p>Когда Алиса вернулась в деревню, прошла неделя, хотя ей казалось, что всего один день. В ее блокноте были записи, но не те, что она делала сама.</p>
+                
+                <div class="forest-whisper">
+                    "На страницах появились древние символы и тексты на забытом языке. Лес выбрал ее своей летописью."
+                </div>
+                
+                <p>Дед Ефим только кивнул, увидев ее:</p>
+                
+                <div class="dialogue">
+                    <span class="character">Дед Ефим:</span> "Теперь ты часть леса, детка. И лес — часть тебя. Неси его историю в мир, но помни — некоторые знания должны оставаться тайной."
+                </div>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Лес помнит все. И теперь я тоже помню. Но что страшнее: забыть или помнить слишком много?"
+                </div>
+                <p>Алиса стала известным фольклористом, но ее работы содержали лишь малую часть того, что она узнала. Каждую полную луну она возвращается в лес, чтобы пополнить летопись новыми историями. А лес продолжает помнить... и ждать следующих, кто осмелится услышать его голос.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Во многих культурах мира существуют предания о "говорящих" лесах и духах природы. Современные исследования подтверждают, что деревья действительно обладают сложной системой коммуникации.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story2.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">🌳</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">🍂</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">🦌</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">📜</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Лес, который помнит - Сказочные ужасы',
+                    text: 'Прочитайте мистическую историю о древнем лесе и его хранителях',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект шелеста листьев
+        function addForestEffects() {
+            const whispers = document.querySelectorAll('.forest-whisper');
+            whispers.forEach(whisper => {
+                setInterval(() => {
+                    whisper.style.opacity = Math.random() * 0.3 + 0.7;
+                    whisper.style.transform = `translateX(${Math.random() * 5 - 2.5}px)`;
+                }, 3000);
+            });
+        }
+
+        // Анимация карты леса
+        function animateMap() {
+            const map = document.querySelector('.forest-map');
+            if (map) {
+                let symbols = ['☀', '☻', '★', '☗', '♣', '♠'];
+                setInterval(() => {
+                    let randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+                    let randomPosition = Math.floor(Math.random() * map.textContent.length);
+                    
+                    // Создаем эффект мерцания символов
+                    map.style.textShadow = `0 0 10px rgba(144, 238, 144, ${Math.random() * 0.5})`;
+                }, 2000);
+            }
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем лесные эффекты
+            addForestEffects();
+        });
+
+        // Эффект для древних текстов
+        const ancientTexts = document.querySelectorAll('.ancient-text');
+        ancientTexts.forEach(text => {
+            text.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(139, 69, 19, 0.3)';
+            });
+            
+            text.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для ритуальных шагов
+        const ritualSteps = document.querySelectorAll('.ritual-step');
+        ritualSteps.forEach((step, index) => {
+            step.style.opacity = '0';
+            step.style.transform = 'translateX(-30px)';
+            step.style.transition = 'all 0.8s ease';
+            
+            setTimeout(() => {
+                step.style.opacity = '1';
+                step.style.transform = 'translateX(0)';
+            }, 2000 + (index * 400));
+        });
+    </script>
+</body>
+</html>

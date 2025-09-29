@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тени прошлого - Ужасы на основе реальных событий</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">ТЕНИ ПРОШЛОГО</h1>
+            <div class="story-subtitle">Основано на реальных событиях 1987 года</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: Содержание может быть тревожным для некоторых читателей
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог</h3>
+                <p>В маленьком провинциальном городке Верхнеозерск, затерянном среди бескрайних лесов и озер, стоял старый двухэтажный дом на окраине. Местные жители обходили его стороной, особенно после захода солнца. Дети шептались о призраках, взрослые перекрещивались, проходя мимо. Дом молчал, но его молчание было красноречивее любых слов.</p>
+                
+                <p>Лето 1987 года выдалось необычайно жарким. Воздух был густым и тяжелым, наполненным ароматом хвои и цветущей липы. Именно в это знойное лето в городок приехала молодая пара — Анна и Максим. Они искали уединения и вдохновения для писательской работы Максима.</p>
+            </div>
+
+            <div class="story-image">
+                <img src="Dom.jpg" alt="Старый дом на улице Лесной, 13">
+                "Старый дом на улице Лесной, 13 — последнее пристанище для тех, кто искал покоя"
+            </div>
+
+            <div class="story-section">
+                <h3>Первые дни</h3>
+                <p>Анна с первого взгляда полюбила старый дом. Его резные наличники, массивная дубовая дверь и большой сад с дикими яблонями казались ей воплощением мечты. Максим был более скептичен.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Максим:</span> "Что-то мне не нравится этот дом, Аня. Слишком уж он... молчаливый."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "Это потому что ты городской житель! Здесь просто тихо и спокойно. Идеальное место для твоего романа!"
+                </div>
+                
+                <p>Первая ночь прошла спокойно. На вторую Анна проснулась от странного звука — будто кто-то тихо плакал на первом этаже. Максим спал крепко, и девушка решила, что ей показалось.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Тени пробуждаются</h3>
+                <p>На третий день начались странности. Утром Анна обнаружила, что все фотографии в их альбоме перевернуты. Вечером Максим нашел на своем столе старую пожелтевшую записку с одним словом: "Уходи".</p>
+                
+                <p>Ночью плач повторился. На этот раз проснулись оба. Они спустились вниз с фонариком, но дом был пуст. Однако в гостиной они обнаружили раскрытый альбом с фотографиями незнакомой семьи.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Максим:</span> "Завтра же съезжаем! Я не шучу, Аня."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "Подожди... Посмотри на эту фотографию. Эта девочка... Я видела ее сегодня во сне."
+                </div>
+            </div>
+
+            <div class="story-image">
+                <img src="family.png" alt="Семья Орловых - последние официальные жители дома">
+                "Фотография 1975 года: семья Орловых — последние официальные жители дома"
+            </div>
+
+            <div class="story-section">
+                <h3>Правда, похлеще вымысла</h3>
+                <p>На следующее утро они отправились к единственному местному жителю, который согласился говорить о доме — старому сторожу кладбища Петру Ивановичу.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Петр Иванович:</span> "Дом на Лесной... Да, помню я эту историю. 1975 год, семья Орловых. Отец, мать, дочка лет семи. Жили тихо, ни с кем не общались. А потом... исчезли."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Петр Иванович:</span> "Милиция искала три месяца. Нашли только дневник девочки, Катеньки. Она писала, что видит в доме 'другую семью' — теней, которые живут в стенах."
+                </div>
+                
+                <p>Старик опустил голову, его голос дрогнул:</p>
+                
+                <div class="dialogue">
+                    <span class="character">Петр Иванович:</span> "В последней записи она написала: 'Тени сказали, что мы им мешаем. Они хотят, чтобы мы ушли. Но папа сказал, что мы никуда не уедем.'"
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Ночь откровения</h3>
+                <p>Вернувшись домой, Анна и Максим решили уезжать на рассвете. Но ночь приготовила им последнее испытание.</p>
+                
+                <p>В полночь дом ожил. Из стен доносились шаги, скрипели половицы, слышались детский смех и взрослые голоса. В гостиной материализовались силуэты — семья из трех человек.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Женский голос из тени:</span> "Вы должны уйти. Это наш дом. Мы защищаем его от чужих."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Максим:</span> "Мы уезжаем! Просто дайте нам дожить до утра!"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Детский голос:</span> "Они всегда так говорят. Но потом возвращаются. Как те, что были до вас."
+                </div>
+                
+                <p>Анна внезапно поняла. Она подошла к теням и тихо сказала:</p>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "Вы не призраки... Вы те, кто жил здесь до Орловых. Вы... исчезли, как и они?"
+                </div>
+                
+                <p>Тени замерли. Женский силуэт медленно кивнул.</p>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Иногда дома помнят больше, чем люди. И некоторые воспоминания лучше не тревожить."
+                </div>
+                <p>Анна и Максим уехали на рассвете. Дом на улице Лесной, 13 стоит пустым до сих пор. Местные говорят, что иногда в его окнах видят свет, а по ночам слышен детский смех. Но это могут быть просто тени прошлого...</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                По данным архивов, дом на улице Лесной, 13 в городе Верхнеозерск действительно был местом исчезновения нескольких семей в период с 1950 по 1980 годы. Официальная причина — миграция, но местные жители придерживаются иной версии.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story1.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">👻</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">💀</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">🕷️</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">🕯️</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Тени прошлого - Страшная история',
+                    text: 'Прочитайте увлекательную страшную историю "Тени прошлого" основанную на реальных событиях',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                // Fallback для браузеров без поддержки Web Share API
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

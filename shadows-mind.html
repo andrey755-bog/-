@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head> <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тени сознания - Психологические ужасы</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <style> 
+        .story-header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            padding: 20px; 
+            background: linear-gradient(145deg, #1a1a1a, #151515); 
+            border-radius: 10px; 
+            border-left: 4px solid #c41e3a; 
+        }
+        .story-title {
+        font-size: 2.5rem;
+        color: #c41e3a;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+    }
+    
+    .story-subtitle {
+        color: #888;
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+    
+    .story-warning {
+        color: #ff6b6b;
+        background: rgba(255, 107, 107, 0.1);
+        padding: 10px;
+        border-radius: 5px;
+        border-left: 3px solid #ff6b6b;
+        margin: 20px 0;
+    }
+    
+    .story-content {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    
+    .story-content p {
+        margin-bottom: 25px;
+        text-align: justify;
+    }
+    
+    .story-section {
+        margin: 40px 0;
+        padding: 20px;
+        background: rgba(26, 26, 26, 0.5);
+        border-radius: 8px;
+        border-left: 3px solid #333;
+    }
+    
+    .story-section h3 {
+        color: #c41e3a;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+    }
+    
+    .dialogue {
+        margin: 20px 0;
+        padding: 15px;
+        background: rgba(40, 40, 40, 0.5);
+        border-left: 3px solid #555;
+        font-style: italic;
+    }
+    
+    .character {
+        color: #c41e3a;
+        font-weight: bold;
+    }
+    
+    .story-image {
+        text-align: center;
+        margin: 30px 0;
+        color: #666;
+        font-style: italic;
+    }
+    
+    .story-ending {
+        text-align: center;
+        margin: 50px 0;
+        padding: 30px;
+        background: linear-gradient(145deg, #1a1a1a, #151515);
+        border-radius: 10px;
+        border: 1px solid #333;
+    }
+    
+    .ending-quote {
+        font-size: 1.2rem;
+        color: #c41e3a;
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+    
+    .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .nav-button {
+        padding: 12px 25px;
+        background: #c41e3a;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+    }
+    
+    .nav-button:hover {
+        background: #ff2e4d;
+        transform: translateY(-2px);
+    }
+    
+    .nav-button i {
+        margin: 0 5px;
+    }
+    
+    .shadow-text {
+        background: rgba(75, 0, 130, 0.1);
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 3px solid #4B0082;
+        margin: 20px 0;
+        font-style: italic;
+        color: #D8BFD8;
+    }
+    
+    .therapy-session {
+        background: rgba(30, 30, 30, 0.8);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border: 1px solid #444;
+    }
+    
+    .session-time {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+    
+    .patient {
+        color: #c41e3a;
+        font-weight: bold;
+    }
+    
+    .doctor {
+        color: #4B0082;
+        font-weight: bold;
+    }
+    
+    .psychological-note {
+        background: rgba(139, 69, 19, 0.1);
+        padding: 15px;
+        border: 1px solid #8B4513;
+        border-radius: 5px;
+        margin: 20px 0;
+        font-family: 'Times New Roman', serif;
+        font-size: 1rem;
+        color: #D2B48C;
+    }
+    
+    @media (max-width: 768px) {
+        .story-title {
+            font-size: 2rem;
+        }
+        
+        .story-content {
+            font-size: 1rem;
+        }
+        
+        .navigation-buttons {
+            flex-direction: column;
+        }
+        
+        .nav-button {
+            text-align: center;
+        }
+    }
+    
+    .shadow-animation {
+        text-align: center;
+        margin: 30px 0;
+        animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
+</head> 
+<body> 
+    <div class="container"> 
+        <header> 
+            <nav class="main-nav"> 
+                <a href="index.html" class="nav-link">Главная</a> 
+                <a href="story1.html" class="nav-link">Реальные ужасы</a> 
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a> 
+                <a href="story3.html" class="nav-link">Городские легенды</a> 
+                <a href="story4.html" class="nav-link">Психологические ужасы</a> 
+            </nav> 
+        </header> 
+            <div class="story-header">
+        <h1 class="story-title">ТЕНИ СОЗНАНИЯ</h1>
+        <div class="story-subtitle">История о борьбе с внутренними демонами</div>
+        <div class="story-warning">
+            <i class="fas fa-exclamation-triangle"></i> 
+            Предупреждение: История содержит элементы психологического напряжения
+        </div>
+    </div>
+
+    <div class="story-content">
+        <div class="story-section">
+            <h3>Пролог: Новый пациент</h3>
+            <p>Доктор Андрей Волков, известный психолог с двадцатилетним стажем, принял нового пациента. Молодой человек по имени Алексей жаловался на странные видения — тени, которые следовали за ним повсюду.</p>
+            
+            <div class="therapy-session">
+                <div class="session-time">Первая сессия, 15 марта</div>
+                <span class="patient">АЛЕКСЕЙ:</span> "Они в углах... всегда в углах. Когда я поворачиваю голову, они исчезают. Но я знаю, что они там."<br>
+                <span class="doctor">ДОКТОР ВОЛКОВ:</span> "Опишите их, Алексей. Как они выглядят?"
+            </div>
+            
+            <p>Андрей записал в своем блокноте: "Пациент А., 28 лет. Проявляет симптомы паранойи и визуальных галлюцинаций. Назначить дополнительные обследования."</p>
+        </div>
+
+        <div class="shadow-animation">
+            <i class="fas fa-eye fa-4x" style="color: #4B0082;"></i>
+            <div style="margin-top: 10px; color: #666;">Тени наблюдают... они всегда наблюдают...</div>
+        </div>
+
+        <div class="story-section">
+            <h3>Тени начинают говорить</h3>
+            <p>С каждой сессией состояние Алексея ухудшалось. Теперь тени не просто наблюдали — они начали шептать.</p>
+            
+            <div class="therapy-session">
+                <div class="session-time">Третья сессия, 29 марта</div>
+                <span class="patient">АЛЕКСЕЙ:</span> "Они говорят со мной, доктор... Говорят то, чего я не должен знать."<br>
+                <span class="doctor">ДОКТОР ВОЛКОВ:</span> "Что именно они говорят?"<br>
+                <span class="patient">АЛЕКСЕЙ:</span> "Они знают о вас... Говорят, что у вас тоже есть тени."
+            </div>
+            
+            <p>В тот вечер, возвращаясь домой, Андрей впервые заметил нечто странное. В углу своего кабинета он увидел движение. Быстрая тень, которая исчезла, когда он включил свет.</p>
+            
+            <div class="dialogue">
+                <span class="character">Андрей:</span> "Просто усталость... Переутомление..."
+            </div>
+        </div>
+
+        <div class="shadow-text">
+            "Мы всегда были здесь. Ты просто не хотел видеть. Но теперь... теперь ты готов."
+        </div>
+
+        <div class="story-section">
+            <h3>Слияние реальностей</h3>
+            <p>На четвертой сессии Алексей не пришел. Вместо этого Андрей получил странное сообщение: "Они пришли за мной. Теперь придут за вами."</p>
+            
+            <p>В ту же ночь тени в кабинете Андрея стали более настойчивыми. Они не просто двигались — они принимали формы.</p>
+            
+            <div class="psychological-note">
+                ЗАПИСИ ДОКТОРА ВОЛКОВА:<br>
+                "16 апреля. Состояние ухудшается. Начинаю видеть то же, что и пациент А. Галлюцинации? Или... нечто большее? Тени принимают знакомые очертания — лица из прошлого."
+            </div>
+            
+            <p>Андрей понял, что тени — это не просто галлюцинации. Они были проявлениями подавленных воспоминаний, страхов и вины.</p>
+        </div>
+
+        <div class="story-section">
+            <h3>Прошлое настигает</h3>
+            <p>Тени стали говорить голосами из прошлого Андрея. Голосом его отца, который умер десять лет назад. Голосом первой пациентки, которая покончила с собой.</p>
+            
+            <div class="therapy-session">
+                <div class="session-time">Ночью, 20 апреля</div>
+                <span class="patient">ТЕНЬ (голос отца):</span> "Ты всегда был слабаком, Андрей. Не смог спасти меня."<br>
+                <span class="doctor">ДОКТОР ВОЛКОВ:</span> "Это не реально! Вы просто воспоминание!"<br>
+                <span class="patient">ТЕНЬ (голос пациентки):</span> "Ты мог помочь мне, но не сделал этого. Теперь я здесь, в тенях."
+            </div>
+            
+            <p>Андрей осознал ужасную правду: тени питаются незавершенными эмоциями, невысказанными словами, непрощенными обидами.</p>
+        </div>
+
+        <div class="story-image">
+            <i class="fas fa-brain fa-3x" style="color: #666; margin-bottom: 10px;"></i>
+            <br>
+            "Самые страшные тени живут не в комнатах, а в нашем сознании"
+        </div>
+
+        <div class="story-section">
+            <h3>Встреча с Алексеем</h3>
+            <p>Через неделю Алексей появился в кабинете Андрея. Но это был уже не тот запуганный молодой человек. Его глаза излучали странное спокойствие.</p>
+            
+            <div class="therapy-session">
+                <div class="session-time">Последняя сессия, 27 апреля</div>
+                <span class="patient">АЛЕКСЕЙ:</span> "Я понял, доктор. Они не враги. Они часть нас."<br>
+                <span class="doctor">ДОКТОР ВОЛКОВ:</span> "Что с тобой случилось? Кто ты?"<br>
+                <span class="patient">АЛЕКСЕЙ:</span> "Я стал проводником. Как и ты скоро станешь."
+            </div>
+            
+            <p>Алексей объяснил, что тени — это древние сущности, существующие в коллективном бессознательном. Они помогают людям confront their deepest fears, но цена этого знания высока.</p>
+        </div>
+
+        <div class="story-section">
+            <h3>Выбор</h3>
+            <p>Алексей предложил Андрею выбор: присоединиться к ним и стать "целителем теней" или продолжать бороться и сойти с ума.</p>
+            
+            <div class="shadow-text">
+                "Каждый психолог в глубине души лечит собственные демоны. Мы просто даем им голос и форму."
+            </div>
+            
+            <p>Андрей понял, что все эти годы он лечил других, чтобы избежать лечения себя. Его методы, его диагнозы, его уверенность — все это было защитным механизмом.</p>
+            
+            <div class="dialogue">
+                <span class="character">Андрей:</span> "Я... я принимаю. Покажите мне, как жить с этим."
+            </div>
+        </div>
+
+        <div class="story-section">
+            <h3>Новое понимание</h3>
+            <p>Принятие стало ключом. Тени не исчезли, но перестали быть угрозой. Теперь Андрей видел их как часть человеческой психики — темную, но необходимую.</p>
+            
+            <div class="psychological-note">
+                ПОСЛЕДНЯЯ ЗАПИСЬ ДОКТОРА ВОЛКОВА:<br>
+                "1 мая. Тени — не болезнь. Они — невысказанная правда нашей души. Алексей был прав: приняв их, я обрел целостность. Теперь я могу помочь другим сделать то же самое."
+            </div>
+            
+            <p>Андрей изменил свой подход к терапии. Теперь он помогал пациентам не бороться с их "демонами", а понимать их и интегрировать в свою личность.</p>
+        </div>
+
+        <div class="story-ending">
+            <div class="ending-quote">
+                "Самые страшные монстры живут не под кроватью, а в глубинах нашего сознания. Но именно там скрывается и наша величайшая сила."
+            </div>
+            <p>Доктор Волков продолжает практику, но теперь его методы считаются нетрадиционными. Он помогает пациентам общаться с их "тенями" и находить в них источник силы. Иногда по ночам в его кабинете слышны тихие голоса — не угрожающие, а скорее... исцеляющие. И те, кто приходит к нему с страхом в сердце, уходят с пониманием, что самые темные уголки души могут стать источником величайшего света.</p>
+        </div>
+
+        <div class="story-warning">
+            <i class="fas fa-info-circle"></i> 
+            Психологические исследования подтверждают, что принятие и интеграция "теневых" аспектов личности является важной частью процесса индивидуации и личностного роста.
+        </div>
+
+        <div class="navigation-buttons">
+            <a href="story4.html" class="nav-button">
+                <i class="fas fa-arrow-left"></i> Назад к списку историй
+            </a>
+            <a href="index.html" class="nav-button">
+                <i class="fas fa-home"></i> На главную
+            </a>
+            <button class="nav-button" onclick="shareStory()">
+                <i class="fas fa-share"></i> Поделиться историей
+            </button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+    </footer>
+</div>
+
+<!-- Добавляем плавающие элементы для атмосферы -->
+<div class="floating-ghost" style="top: 10%; left: 5%;">👁️</div>
+<div class="floating-ghost" style="top: 20%; left: 90%;">🧠</div>
+<div class="floating-ghost" style="top: 80%; left: 10%;">🔮</div>
+<div class="floating-ghost" style="top: 70%; left: 85%;">💭</div>
+
+<script>
+    // Функция для кнопки "Поделиться"
+    function shareStory() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Тени сознания - Психологические ужасы',
+                text: 'Прочитайте психологическую историю ужасов "Тени сознания" о борьбе с внутренними демонами',
+                url: window.location.href
+            })
+            .then(() => console.log('Успешный шаринг'))
+            .catch((error) => console.log('Ошибка шаринга', error));
+        } else {
+            alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+        }
+    }
+
+    // Эффект для теневого текста
+    function addShadowEffect() {
+        const shadowElements = document.querySelectorAll('.shadow-text');
+        shadowElements.forEach(element => {
+            setInterval(() => {
+                element.style.opacity = Math.random() * 0.3 + 0.7;
+                element.style.transform = `translateX(${Math.random() * 10 - 5}px)`;
+            }, 3000);
+        });
+    }
+
+    // Добавляем эффект постепенного появления текста
+    document.addEventListener('DOMContentLoaded', function() {
+        const paragraphs = document.querySelectorAll('.story-content p');
+        paragraphs.forEach((p, index) => {
+            p.style.opacity = '0';
+            p.style.transform = 'translateY(20px)';
+            p.style.transition = 'all 0.6s ease';
+            
+            setTimeout(() => {
+                p.style.opacity = '1';
+                p.style.transform = 'translateY(0)';
+            }, 200 + (index * 100));
+        });
+
+        // Эффект для заголовков
+        const headings = document.querySelectorAll('.story-section h3');
+        headings.forEach((h3, index) => {
+            h3.style.opacity = '0';
+            h3.style.transform = 'translateX(-20px)';
+            h3.style.transition = 'all 0.6s ease';
+            
+            setTimeout(() => {
+                h3.style.opacity = '1';
+                h3.style.transform = 'translateX(0)';
+            }, 500 + (index * 150));
+        });
+
+        // Запускаем эффект теней
+        addShadowEffect();
+    });
+
+    // Добавляем случайное мерцание для создания атмосферы
+    setInterval(() => {
+        const ghosts = document.querySelectorAll('.floating-ghost');
+        ghosts.forEach(ghost => {
+            if (Math.random() > 0.7) {
+                ghost.style.opacity = Math.random() * 0.3 + 0.1;
+            }
+        });
+    }, 1000);
+
+    // Эффект для терапевтических сессий
+    const sessions = document.querySelectorAll('.therapy-session');
+    sessions.forEach((session, index) => {
+        session.style.opacity = '0';
+        session.style.transform = 'translateX(-30px)';
+        session.style.transition = 'all 0.8s ease';
+        
+        setTimeout(() => {
+            session.style.opacity = '1';
+            session.style.transform = 'translateX(0)';
+        }, 1500 + (index * 500));
+    });
+
+    // Эффект для психологических заметок
+    const notes = document.querySelectorAll('.psychological-note');
+    notes.forEach(note => {
+        note.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.02)';
+            this.style.transition = 'transform 0.3s ease';
+            this.style.boxShadow = '0 0 20px rgba(139, 69, 19, 0.3)';
+        });
+        
+        note.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.boxShadow = 'none';
+        });
+    });
+</script> 
+</body>
+</html>

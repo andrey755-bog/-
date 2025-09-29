@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Колыбельная для монстра - Сказочные ужасы</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .lullaby-text {
+            background: rgba(75, 0, 130, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #4B0082;
+            margin: 20px 0;
+            font-style: italic;
+            color: #D8BFD8;
+            text-align: center;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .monster-description {
+            background: rgba(139, 0, 0, 0.1);
+            padding: 15px;
+            border-left: 3px solid #8B0000;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+        
+        .cradle-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: rock 4s ease-in-out infinite;
+        }
+        
+        @keyframes rock {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">КОЛЫБЕЛЬНАЯ ДЛЯ МОНСТРА</h1>
+            <div class="story-subtitle">Темная версия детской сказки</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: История содержит элементы психологического ужаса и может быть тревожной для чувствительных читателей
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Ночная мелодия</h3>
+                <p>Каждую ночь, ровно в полночь, молодая мать Анна подходила к кроватке своего новорожденного сына Миши и тихо напевала колыбельную. Мелодия передавалась в их семье из поколения в поколение — нежная, убаюкивающая, полная тепла и любви.</p>
+                
+                <p>Но в эту ночь что-то было иначе. Когда Анна закончила петь, из темного угла комнаты донесся тихий, хриплый голос, который подхватил мелодию. Голос был одновременно знакомым и чужим, будто доносился из самого детства Анны, но принадлежал тому, кого не должно было быть в комнате.</p>
+            </div>
+
+            <div class="cradle-animation">
+                <i class="fas fa-baby fa-4x" style="color: #8B0000;"></i>
+                <div style="margin-top: 10px; color: #666;">Колыбель качается... кто-то поет...</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Незваный певец</h3>
+                <p>Анна замерла, сердце бешено заколотилось в груди. Она медленно повернулась к углу, из которого доносилось пение. Там была лишь густая тень, но мелодия явно исходила оттуда.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "Кто здесь? Это не смешно!"
+                </div>
+                
+                <p>Пение прекратилось. В комнате воцарилась зловещая тишина, нарушаемая лишь ровным дыханием спящего ребенка. Анна включила свет, но в углу никого не было. Решив, что ей показалось из-за усталости, она легла спать.</p>
+                
+                <p>На следующую ночь история повторилась. Но на этот раз незнакомый голос запел раньше, чем Анна успела начать свою колыбельную.</p>
+                
+                <div class="lullaby-text">
+                    "Спи, мой маленький, закрывай глазки,<br>
+                    За тобой придут ночные сказки.<br>
+                    В темноте нас ждет другой народ,<br>
+                    Кто колыбельные во тьме поет..."
+                </div>
+                
+                <p>Слова были другими, но мелодия — точно такой же, как в семейной колыбельной.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Семейная тайна</h3>
+                <p>Напуганная Анна решила поговорить со своей матерью, которая жила в соседнем городе. Та выслушала дочь с растущим беспокойством.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Мать Анны:</span> "Я боялась, что это случится... Эта колыбельная — не просто песня. Она призывает."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "Что ты имеешь в виду? Кого она призывает?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Мать Анны:</span> "Существо, которое живет в нашей семье поколениями. Оно защищает наших детей, но требует плату."
+                </div>
+                
+                <p>Мать рассказала Анне старую семейную легенду. Много лет назад их прапрабабка, отчаявшись спасти своего больного ребенка, обратилась к темным силам. Существо спасло ребенка, но с тех пор требовало, чтобы каждая женщина в роду пела ему колыбельную, передавая часть своей жизненной силы.</p>
+            </div>
+
+            <div class="story-image">
+                <i class="fas fa-book-dead fa-3x" style="color: #666; margin-bottom: 10px;"></i>
+                <br>
+                "Старый семейный альбом с фотографиями, на которых всегда есть лишняя тень"
+            </div>
+
+            <div class="story-section">
+                <h3>Лицо монстра</h3>
+                <p>Вернувшись домой, Анна обнаружила, что в детской стало холодно. Она подошла к кроватке и увидела, как тень в углу комнаты сгущается, принимая форму.</p>
+                
+                <div class="monster-description">
+                    Существо было высоким и худым, с длинными пальцами, которые заканчивались когтями. Его лицо было лишено черт, кроме большого рта, который открывался, когда оно пело. Глаз не было, но Анна чувствовала, что оно смотрит прямо на нее.
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Существо:</span> "Твоя очередь, дочь моего рода. Пой для меня, как пели твои предки."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "Что ты такое? Что ты хочешь от моего ребенка?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Существо:</span> "Я Хранитель. Я защищаю детей вашего рода от настоящих монстров этого мира. Но за защиту нужна плата — песня и капля жизни."
+                </div>
+                
+                <p>Анна поняла, что существо говорит правду. Она вспомнила, как в детстве избежала страшной аварии, как чудесным образом выздоравливала от болезней. Все это время их защищал этот "монстр".</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Выбор</h3>
+                <p>Существо объяснило, что у Анны есть выбор. Она может продолжать традицию и петь колыбельную каждую ночь, обеспечивая защиту своему сыну, но теряя понемногу свою жизненную силу. Или она может отказаться, но тогда ребенок останется без защиты.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Анна:</span> "А что будет, если я перестану петь?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Хранитель:</span> "Тогда я уйду. Но знай — мир полон настоящих чудовищ. Болезни, несчастные случаи, злые люди... Без моей защиты шансы ребенка выжить значительно уменьшатся."
+                </div>
+                
+                <p>Анна посмотрела на спящего сына. Его беззащитное личико было таким мирным. Она вспомнила все истории из детства о чудесных спасениях в их семье.</p>
+            </div>
+
+            <div class="lullaby-text">
+                "Не бойся теней, что в углу живут,<br>
+                Они тебя от бед уберегут.<br>
+                Лишь песню дай им в полночь пропеть,<br>
+                Чтоб могли они дальше тебя стеречь..."
+            </div>
+
+            <div class="story-section">
+                <h3>Решение</h3>
+                <p>Анна приняла решение. Каждую ночь она будет петь колыбельную. Но не только для Хранителя, а и для себя — как напоминание о том, что иногда монстры бывают нужны, чтобы защитить от настоящих ужасов мира.</p>
+                
+                <p>Она подошла к тени и тихо запела. Голос Хранителя присоединился к ее пению, создавая жутковатую, но красивую гармонию. В этот момент Анна почувствовала, как что-то теплое и светлое покидает ее тело, перетекая к существу.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Хранитель:</span> "Спасибо, дочь моего рода. Твой сын будет в безопасности. Я буду охранять его сны и бодрствование."
+                </div>
+                
+                <p>С этими словами тень растворилась, но Анна знала — Хранитель никуда не ушел. Он просто стал невидимым, заняв свой пост в углу комнаты.</p>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Иногда то, что мы называем монстром, оказывается нашим самым верным защитником."
+                </div>
+                <p>Миша рос здоровым и счастливым ребенком. Он никогда не болел, избегал опасностей, которые подстерегали других детей. Анна пела колыбельную каждую ночь, и с каждым годом ее голос становился тише, а тень в углу — гуще. Но когда она смотрела на своего сына, она знала — это небольшая цена за его безопасность. А в глубине души она надеялась, что когда-нибудь Мише тоже придется сделать этот выбор... и спеть колыбельную для монстра.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Во многих культурах существуют предания о духах-хранителях, которые защищают семьи и детей. Часто эти существа требуют определенных ритуалов или подношений для продолжения своей защиты.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story2.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">👶</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">🎵</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">👁️</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">🌙</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Колыбельная для монстра - Сказочные ужасы',
+                    text: 'Прочитайте страшную сказку "Колыбельная для монстра" о семейной тайне и защитнике из тени',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект колыбельной - мерцание текста
+        function addLullabyEffect() {
+            const lullabyElements = document.querySelectorAll('.lullaby-text');
+            lullabyElements.forEach(element => {
+                setInterval(() => {
+                    element.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 3000);
+            });
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект колыбельной
+            addLullabyEffect();
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для описания монстра
+        const monsterDesc = document.querySelector('.monster-description');
+        if (monsterDesc) {
+            monsterDesc.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(139, 0, 0, 0.3)';
+            });
+            
+            monsterDesc.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        }
+
+        // Эффект качания колыбели
+        const cradle = document.querySelector('.cradle-animation');
+        if (cradle) {
+            setInterval(() => {
+                cradle.style.animationDuration = (3 + Math.random() * 2) + 's';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

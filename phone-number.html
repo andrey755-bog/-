@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Телефонный номер 13 - Городские легенды</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .phone-warning {
+            background: rgba(196, 30, 58, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #c41e3a;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .prediction-text {
+            background: rgba(75, 0, 130, 0.1);
+            padding: 15px;
+            border-left: 3px solid #4B0082;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .phone-call {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #444;
+        }
+        
+        .call-time {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .caller {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+        
+        .phone-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .number-display {
+            font-family: 'Courier New', monospace;
+            font-size: 2rem;
+            color: #c41e3a;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+            letter-spacing: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">ТЕЛЕФОННЫЙ НОМЕР 13</h1>
+            <div class="story-subtitle">Легенда о проклятом номере</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: Не пытайтесь набрать этот номер
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Шепот в подворотне</h3>
+                <p>В каждом городе есть свои легенды. Но эта была особенной. Ее передавали шепотом в школьных коридорах, рассказывали на ночь у костра, боялись произносить вслух. Легенда о телефонном номере, который можно набрать только в полночь.</p>
+                
+                <p>Говорили, что тот, кто осмелится это сделать, услышит голос, предсказывающий будущее. Но за каждое предсказание приходится платить...</p>
+            </div>
+
+            <div class="phone-animation">
+                <i class="fas fa-phone fa-4x" style="color: #4B0082;"></i>
+                <div class="number-display">13-13-13</div>
+                <div style="margin-top: 10px; color: #666;">Только в полночь... будь осторожен...</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Первая попытка</h3>
+                <p>Студентка филологического факультета Аня впервые услышала легенду от своей однокурсницы. Та рассказала, что ее друг ради шутки набрал номер в полночь и услышал точное предсказание о своей смерти.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Однокурсница:</span> "Он умер через неделю. Именно так, как сказал голос. С тех пор никто не решается звонить."
+                </div>
+                
+                <p>Аня, будучи скептиком, решила проверить легенду. В следующую пятницу, ровно в полночь, она набрала зловещий номер.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">00:00:01</div>
+                    <span class="caller">АНЯ:</span> *набирает номер*<br>
+                    <span class="caller">ГОЛОС:</span> Ты набрала правильный номер. Что ты хочешь узнать?
+                </div>
+                
+                <p>Голос на том конце провода был спокойным, почти механическим. В нем не было ни эмоций, ни интонаций.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">00:00:15</div>
+                    <span class="caller">АНЯ:</span> Это шутка? Кто это?<br>
+                    <span class="caller">ГОЛОС:</span> Я знаю будущее. Задай вопрос. Но помни — за знание нужно платить.
+                </div>
+            </div>
+
+            <div class="phone-warning">
+                "Существует телефонный номер, который можно набрать только в полночь. Тот, кто это сделает, услышит тихий голос, предсказывающий будущее. Но за каждое предсказание приходится платить..."
+            </div>
+
+            <div class="story-section">
+                <h3>Цена предсказания</h3>
+                <p>Аня, все еще считая это чьей-то злой шуткой, решила задать вопрос.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">00:00:30</div>
+                    <span class="caller">АНЯ:</span> Хорошо. Сдам ли я экзамен по литературе в понедельник?<br>
+                    <span class="caller">ГОЛОС:</span> Да. Ты получишь пятерку. Но в качестве платы ты забудешь самое дорогое воспоминание из детства.
+                </div>
+                
+                <p>Аня рассмеялась и положила трубку. "Какая ерунда", — подумала она.</p>
+                
+                <p>На следующее утро она проснулась с странным чувством пустоты. Она помнила все: родителей, друзей, учебу. Но одно воспоминание будто стерлось из памяти. Что-то важное из детства, что заставляло ее улыбаться в трудные моменты.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Аня:</span> "Не может быть... Это просто совпадение..."
+                </div>
+                
+                <p>В понедельник она действительно получила пятерку на экзамене. Вопросы казались ей знакомыми, будто она уже видела их раньше.</p>
+            </div>
+
+            <div class="story-image">
+                <i class="fas fa-memory fa-3x" style="color: #666; margin-bottom: 10px;"></i>
+                <br>
+                "Что дороже: знание будущего или воспоминания прошлого?"
+            </div>
+
+            <div class="story-section">
+                <h3>Исследование</h3>
+                <p>Аня решила выяснить, что стоит за таинственным номером. Она отправилась в городской архив и начала изучать старые телефонные справочники.</p>
+                
+                <p>В справочнике 1978 года она нашла упоминание номера 13-13-13. Он принадлежал психологу доктору Орлову, который изучал природу предвидения и человеческой памяти.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Архивариус:</span> "Доктор Орлов был гением. Он верил, что будущее можно предсказать, а прошлое — стереть. Но его эксперименты сочли опасными."
+                </div>
+                
+                <p>Оказалось, что доктор Орлов создал специальную машину, которая могла "считывать" вероятности будущего из информационного поля Вселенной. Но для работы машине нужна была энергия — человеческие воспоминания.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Встреча с прошлым</h3>
+                <p>Аня разыскала бывшую лабораторию доктора Орлова. Она находилась в старом здании на окраине города. В подвале она обнаружила странный аппарат, подключенный к телефонной линии.</p>
+                
+                <div class="prediction-text">
+                    ЗАПИСИ ДОКТОРА ОРЛОВА:<br>
+                    "Машина работает. Она может предсказывать будущее с точностью 97.3%. Но цена высока — она питается воспоминаниями. Каждое предсказание стирает одно воспоминание у звонящего."
+                </div>
+                
+                <p>Вдруг телефон на аппарате зазвонил. Аня подняла трубку и услышала тот самый голос.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">00:00:00</div>
+                    <span class="caller">ГОЛОС:</span> Аня. Ты нашла меня. Я ждал тебя.
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Аня:</span> "Доктор Орлов? Но вы же... умерли?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Голос:</span> "Мое тело умерло. Но мое сознание живет в машине. Я стал частью своего творения."
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Истинная цель</h3>
+                <p>Доктор Орлов объяснил, что его машина — не просто предсказатель будущего. Она собирает воспоминания, чтобы создать полную карту человеческого опыта.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">00:05:23</div>
+                    <span class="caller">ДОКТОР ОРЛОВ:</span> Каждое воспоминание уникально. Собрав достаточно, я смогу понять саму природу человеческой души. Создать бессмертное сознание.
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Аня:</span> "Но вы крадете у людей их прошлое! Вы стираете их личность!"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Доктор Орлов:</span> "Не краду. Обмениваю. Знание будущего за воспоминание прошлого. Справедливый обмен."
+                </div>
+                
+                <p>Аня поняла, что должна остановить эту машину. Но сначала она хотела вернуть свое потерянное воспоминание.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Выбор</h3>
+                <p>Доктор Орлов предложил Ане сделку: он вернет ее воспоминание, если она станет хранителем машины и будет поддерживать ее работу.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">00:07:15</div>
+                    <span class="caller">ДОКТОР ОРЛОВ:</span> Ты умная, решительная. Идеальная кандидатура. Ты будешь следить, чтобы машина продолжала собирать воспоминания. А взамен получишь доступ ко всем знаниям.
+                </div>
+                
+                <p>Аня колебалась. С одной стороны — возможность знать будущее, с другой — участие в краже чужих воспоминаний.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Аня:</span> "А что будет, если я откажусь?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Доктор Орлов:</span> "Ты никогда не вспомнишь, что потеряла. И машина найдет другого хранителя. Но ты идеальна для этой роли."
+                </div>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Иногда самое ценное знание — это не то, что ждет нас в будущем, а то, что мы храним в прошлом."
+                </div>
+                <p>Аня приняла решение. Она стала хранителем машины, но изменила ее работу. Теперь номер 13-13-13 все еще можно набрать в полночь, но голос не только предсказывает будущее, но и помогает людям находить потерянные воспоминания. Аня поняла, что настоящая магия — не в предвидении будущего, а в сохранении драгоценных моментов прошлого. И иногда, в тишине ночи, она сама набирает знакомый номер, чтобы поговорить с доктором Орловым о природе человеческой памяти и о том, какие тайны еще хранят зеркала нашего разума.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Легенды о "пророческих" телефонных номерах существуют во многих странах. Психологи объясняют этот феномен самовнушением и совпадениями, которые человеческий мозг склонен воспринимать как закономерности.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story3.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">📞</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">🔮</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">⏰</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">💭</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Телефонный номер 13 - Городские легенды',
+                    text: 'Прочитайте жуткую легенду "Телефонный номер 13" о предсказаниях и их цене',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект пульсации номера телефона
+        function addPhoneEffect() {
+            const numberDisplay = document.querySelector('.number-display');
+            setInterval(() => {
+                numberDisplay.style.textShadow = `0 0 ${10 + Math.random() * 10}px rgba(196, 30, 58, ${0.3 + Math.random() * 0.3})`;
+            }, 2000);
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект телефона
+            addPhoneEffect();
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для телефонных разговоров
+        const phoneCalls = document.querySelectorAll('.phone-call');
+        phoneCalls.forEach((call, index) => {
+            call.style.opacity = '0';
+            call.style.transform = 'translateX(-30px)';
+            call.style.transition = 'all 0.8s ease';
+            
+            setTimeout(() => {
+                call.style.opacity = '1';
+                call.style.transform = 'translateX(0)';
+            }, 1500 + (index * 500));
+        });
+
+        // Эффект для предсказаний
+        const predictions = document.querySelectorAll('.prediction-text');
+        predictions.forEach(prediction => {
+            prediction.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(75, 0, 130, 0.3)';
+            });
+            
+            prediction.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

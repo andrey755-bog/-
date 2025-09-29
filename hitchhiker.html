@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автостопщик с кладбища - Городские легенды</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .hitchhiker-description {
+            background: rgba(75, 0, 130, 0.1);
+            padding: 15px;
+            border-left: 3px solid #4B0082;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .road-sign {
+            text-align: center;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            color: #90EE90;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+        
+        .hitchhiker-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: fadeInOut 4s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">АВТОСТОПЩИК С КЛАДБИЩА</h1>
+            <div class="story-subtitle">Городская легенда 90-х годов</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: Если вы едете по старой загородной дороге ночью, будьте осторожны с попутчиками
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Заброшенная дорога</h3>
+                <p>Старая загородная дорога между Северным и Заречным когда-то была оживленной трассой, но после открытия новой магистрали ее почти перестали использовать. Дорога петляет между холмами, проходит мимо старого заброшенного кладбища и через густой лес. Местные водители стараются объезжать этот участок, особенно после захода солнца.</p>
+                
+                <p>Но те, кому приходилось ехать по этой дороге ночью, рассказывают странные истории. Самая известная из них — об автостопщике, который появляется возле кладбища и просит довезти до одного и того же адреса.</p>
+            </div>
+
+            <div class="hitchhiker-animation">
+                <i class="fas fa-user fa-4x" style="color: #4B0082;"></i>
+                <div style="margin-top: 10px; color: #666;">Он ждет... каждый вечер...</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Первая встреча</h3>
+                <p>Впервые автостопщика увидел водитель грузовика Сергей Петров. Была глубокая ночь, шел сильный дождь. Возле старого кладбища Сергей заметил фигуру человека, который голосовал на обочине.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Сергей:</span> "Было странно — кто будет стоять под дождем в таком месте? Но я сжалился и остановился."
+                </div>
+                
+                <p>Пассажир оказался молодым парнем лет двадцати, одетым в старомодную куртку и джинсы. Он был бледным и молчаливым.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Сергей:</span> "Куда путь держишь?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Автостопщик:</span> "До Заречного, улица Садовая, 13. Если не сложно."
+                </div>
+                
+                <p>Сергей согласился подвезти. Всю дорогу парень молчал, глядя в окно. Когда они подъехали к указанному адресу, Сергей обернулся, чтобы попрощаться, но пассажира в машине не было.</p>
+            </div>
+
+            <div class="road-sign">
+                ════════════════════════════════<br>
+                ║ СТАРОЕ КЛАДБИЩЕ ║<br>
+                ║ СЛЕДУЙТЕ ДАЛЬШЕ ║<br>
+                ════════════════════════════════
+            </div>
+
+            <div class="story-section">
+                <h3>История повторяется</h3>
+                <p>Сергей решил, что парень просто незаметно вышел на светофоре. Но через неделю он услышал такую же историю от своего коллеги.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Коллега:</span> "Тот же парень, та же просьба — до Садовой, 13. И тоже исчез по дороге!"
+                </div>
+                
+                <p>Вскоре выяснилось, что многие водители сталкивались с этим автостопщиком. Все истории были похожи:</p>
+                
+                <div class="hitchhiker-description">
+                    <strong>Описание автостопщика:</strong><br>
+                    - Молодой парень 20-25 лет<br>
+                    - Бледное лицо, темные волосы<br>
+                    - Старомодная коричневая куртка<br>
+                    - Тихий, вежливый голос<br>
+                    - Просит довезти до ул. Садовая, 13 в Заречном
+                </div>
+                
+                <p>И всегда он исчезал из машины до прибытия в пункт назначения.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Расследование</h3>
+                <p>Любопытный таксист по имени Андрей решил выяснить, что происходит. Он специально поехал по старой дороге ночью, надеясь встретить загадочного автостопщика.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Андрей:</span> "Я не особо верил в эти байки. Думал, водители что-то перепутали или приукрасили."
+                </div>
+                
+                <p>Но в полночь возле кладбища Андрей действительно увидел голосующего парня. Он был точно таким, как его описывали.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Андрей:</span> "Садитесь. До Заречного, да?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Автостопщик:</span> "Да, улица Садовая, 13. Спасибо."
+                </div>
+                
+                <p>Андрей внимательно наблюдал за пассажиром. Тот казался обычным парнем, если не считать чрезмерной бледности и странной старой одежды.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Андрей:</span> "А что ты делал так поздно возле кладбища?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Автостопщик:</span> "Ждал... Ждал того, кто отвезет меня домой."
+                </div>
+            </div>
+
+            <div class="story-image">
+                <i class="fas fa-car fa-3x" style="color: #666; margin-bottom: 10px;"></i>
+                <br>
+                "Ночная дорога может привести не туда, куда вы ожидаете"
+            </div>
+
+            <div class="story-section">
+                <h3>Разгадка тайны</h3>
+                <p>Когда они подъезжали к Заречному, Андрей решил проверить одну теорию. Вместо того чтобы ехать прямо к указанному адресу, он свернул к местному архиву.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Автостопщик:</span> "Это не туда. Мне нужно на Садовую, 13."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Андрей:</span> "Я знаю. Но сначала я хочу кое-что проверить."
+                </div>
+                
+                <p>В архиве Андрей попросил старые газеты за 1978 год. И нашел то, что искал — статью о трагической гибели молодого парня в ДТП на старой дороге. Его звали Дмитрий Соколов, ему был 21 год.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Андрей:</span> "Это ты, правда? Ты погиб 20 лет назад."
+                </div>
+                
+                <p>Андрей обернулся к пассажиру, но того уже не было в машине. На сиденье лежала старая фотография — тот самый парень с девушкой на фоне дома по адресу ул. Садовая, 13.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Правда, скрытая за легендой</h3>
+                <p>На следующий день Андрей разыскал тот самый дом на Садовой, 13. Там жила пожилая женщина, которая оказалась матерью Дмитрия. Когда Андрей показал ей фотографию, женщина расплакалась.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Мать Дмитрия:</span> "Да, это мой Дима... Он погиб в тот день, когда ехал к своей невесте. Они должны были пожениться через неделю."
+                </div>
+                
+                <p>Оказалось, что Дмитрий действительно погиб в аварии на старой дороге. Его невеста так и не вышла замуж, уехала из города через год после трагедии.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Мать Дмитрия:</span> "Иногда мне кажется, что он до сих пор пытается добраться домой... Спасибо, что рассказали эту историю."
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Эпилог: Вечный путь домой</h3>
+                <p>Андрей больше никогда не видел автостопщика. Но другие водители продолжали встречать его на старой дороге. Казалось, дух Дмитрия обречен вечно пытаться добраться до дома, где его ждали.</p>
+                
+                <p>Через несколько лет старую дорогу окончательно закрыли, построив объездную трассу. Дом на Садовой, 13 снесли, а на его месте построили новый жилой комплекс.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Андрей:</span> "Иногда я думаю, а что если он все-таки доехал? Может, в каком-то другом мире он наконец-то добрался до своего дома и своей невесты."
+                </div>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Некоторые дороги не заканчиваются даже после смерти. Они просто ведут в другом направлении."
+                </div>
+                <p>Легенда об автостопщике с кладбища жива до сих пор. Хотя старая дорога заброшена, а дома по адресу Садовая, 13 больше нет, некоторые утверждают, что видели бледного молодого человека в старомодной одежде, голосующего на обочине новых трасс. Возможно, он все еще ищет путь домой. Или, может быть, он ищет того, кто выслушает его историю и передаст ее дальше, чтобы память о нем не исчезла полностью.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Легенды об автостопщиках-призраках существуют во многих странах мира. Часто они основаны на реальных трагических событиях, которые со временем обрастают мистическими подробностями.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story3.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">🚗</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">🛣️</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">⚰️</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">👤</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Автостопщик с кладбища - Городские легенды',
+                    text: 'Прочитайте жуткую городскую легенду "Автостопщик с кладбища" о призраке, который вечно ищет путь домой',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект для автостопщика
+        function addHitchhikerEffect() {
+            const hitchhiker = document.querySelector('.hitchhiker-animation');
+            setInterval(() => {
+                hitchhiker.style.transform = `translateX(${Math.random() * 10 - 5}px)`;
+            }, 3000);
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект автостопщика
+            addHitchhikerEffect();
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для описания автостопщика
+        const hitchhikerDesc = document.querySelector('.hitchhiker-description');
+        if (hitchhikerDesc) {
+            hitchhikerDesc.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(75, 0, 130, 0.3)';
+            });
+            
+            hitchhikerDesc.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        }
+    </script>
+</body>
+</html>

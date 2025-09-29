@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Раздвоение - Психологические ужасы</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .reflection {
+            color: #4B0082;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .mirror-text {
+            background: rgba(75, 0, 130, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #4B0082;
+            margin: 20px 0;
+            font-style: italic;
+            color: #D8BFD8;
+            text-align: center;
+        }
+        
+        .mirror-dialogue {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #444;
+        }
+        
+        .dialogue-time {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .journal-entry {
+            background: rgba(139, 69, 19, 0.1);
+            padding: 15px;
+            border: 1px solid #8B4513;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+            color: #D2B48C;
+        }
+        
+        .prediction-box {
+            background: rgba(0, 100, 0, 0.1);
+            padding: 15px;
+            border: 1px solid #006400;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 3px solid #32CD32;
+        }
+        
+        .prediction-title {
+            color: #32CD32;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+        
+        .mirror-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: mirror-pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes mirror-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        
+        .reflection-effect {
+            display: inline-block;
+            position: relative;
+        }
+        
+        .reflection-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 50%, rgba(255,255,255,0.1) 50%);
+            background-size: 100% 4px;
+            animation: reflection-shimmer 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes reflection-shimmer {
+            0%, 100% { transform: translateY(0); opacity: 0.3; }
+            50% { transform: translateY(-2px); opacity: 0.6; }
+        }
+        
+        .split-animation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .split-side {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .real-side {
+            background: rgba(196, 30, 58, 0.1);
+            border: 1px solid #c41e3a;
+        }
+        
+        .reflection-side {
+            background: rgba(75, 0, 130, 0.1);
+            border: 1px solid #4B0082;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">РАЗДВОЕНИЕ</h1>
+            <div class="story-subtitle">История о потере идентичности</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: История содержит элементы диссоциативного расстройства и может вызывать чувство дискомфорта
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Утро перемен</h3>
+                <p>Артем проснулся с ощущением, что что-то не так. Солнечный свет, пробивавшийся сквозь жалюзи, казался слишком ярким, звуки за окном — слишком громкими. Он потянулся к стакану с водой на прикроватной тумбочке и почувствовал странную легкость в движениях.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Артем:</span> "Просто не выспался... Сегодня важная презентация, нельзя опаздывать."
+                </div>
+                
+                <p>Подойдя к зеркалу в ванной, он замер. Его отражение улыбалось ему, но сам Артем точно не улыбался.</p>
+                
+                <div class="mirror-dialogue">
+                    <div class="dialogue-time">7:15 утра</div>
+                    <span class="character">АРТЕМ:</span> *замирает перед зеркалом*<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> *улыбается* Доброе утро, Артем. Сегодня будет интересный день.
+                </div>
+            </div>
+
+            <div class="mirror-animation">
+                <i class="fas fa-mirror fa-4x" style="color: #4B0082;"></i>
+                <div class="split-animation">
+                    <div class="split-side real-side">
+                        <i class="fas fa-user fa-2x" style="color: #c41e3a;"></i>
+                        <div style="margin-top: 10px; color: #c41e3a;">Реальность</div>
+                    </div>
+                    <div class="split-side reflection-side">
+                        <i class="fas fa-ghost fa-2x" style="color: #4B0082;"></i>
+                        <div style="margin-top: 10px; color: #4B0082;">Отражение</div>
+                    </div>
+                </div>
+                <div style="margin-top: 10px; color: #666;">Кто из них настоящий? А может, оба?</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Первые признаки</h3>
+                <p>Артем решил, что ему показалось из-за усталости. Он принял душ, побрился и собрался на работу. Но в течение дня странности продолжились.</p>
+                
+                <div class="journal-entry">
+                    <strong>Запись из дневника Артема:</strong><br>
+                    "14 марта. Сегодня произошло нечто странное. Мое отражение в зеркале живет своей жизнью. Сначала я думал, что это шутка, игра света. Но когда оно заговорило со мной... Я не знаю, что думать."
+                </div>
+                
+                <p>Вечером, возвращаясь с работы, Артем получил странное сообщение от своего номера: "Не забудь купить молока. Я уже проверил — в холодильнике закончилось."</p>
+                
+                <div class="dialogue">
+                    <span class="character">Артем:</span> "Это чья-то глупая шутка... Должно быть..."
+                </div>
+            </div>
+
+            <div class="mirror-text">
+                "Ты думаешь, что ты — это ты? Милое заблуждение. Настоящий ты только начинаешь просыпаться."
+            </div>
+
+            <div class="story-section">
+                <h3>Советы из зеркала</h3>
+                <p>На следующее утро отражение снова заговорило. Но на этот раз оно дало совет, который оказался гениальным.</p>
+                
+                <div class="mirror-dialogue">
+                    <div class="dialogue-time">8:30 утра</div>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> Не надевай сегодня синий галстук. Надевай красный. И проверь почту — там пришло важное письмо от клиента.<br>
+                    <span class="character">АРТЕМ:</span> Как ты можешь знать о письме? Я еще не проверял почту!<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> *загадочно улыбается* Я знаю многое. Слушай меня, и твоя жизнь наладится.
+                </div>
+                
+                <p>Совет оказался верным. Красный галстук произвел впечатление на клиента, а в почте действительно было важное письмо, на которое Артем ответил сразу и получил выгодный контракт.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Предсказания</h3>
+                <p>С каждым днем отражение становилось все более настойчивым. Оно начало предсказывать будущее.</p>
+                
+                <div class="prediction-box">
+                    <div class="prediction-title">ПРЕДСКАЗАНИЕ ОТРАЖЕНИЯ:</div>
+                    "Завтра в 14:30 твой начальник предложит тебе повышение. Не соглашайся сразу — скажи, что подумаешь до понедельника."
+                </div>
+                
+                <p>Все сбылось с пугающей точностью. Артем последовал совету и в понедельник получил более выгодные условия.</p>
+                
+                <div class="journal-entry">
+                    <strong>Запись из дневника Артема:</strong><br>
+                    "21 марта. Мое отражение знает будущее. Оно предсказало уже три события с абсолютной точностью. Я должен признать — это не галлюцинация. Но что это тогда? И главное — кто или что говорит со мной из зеркала?"
+                </div>
+            </div>
+
+            <div class="story-image">
+                <i class="fas fa-crystal-ball fa-3x" style="color: #666; margin-bottom: 10px;"></i>
+                <br>
+                "Знание будущего — это дар или проклятие? Зависит от того, кто им обладает"
+            </div>
+
+            <div class="story-section">
+                <h3>Потеря контроля</h3>
+                <p>Ситуация вышла из-под контроля, когда отражение начало принимать решения за Артема.</p>
+                
+                <div class="mirror-dialogue">
+                    <div class="dialogue-time">28 марта, 19:00</div>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> Завтра ты уволишься с работы.<br>
+                    <span class="character">АРТЕМ:</span> Что? Ты с ума сошел! У меня ипотека, кредиты...<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> Ты получишь предложение, от которого не сможешь отказаться. Доверься мне. Я — твое будущее.
+                </div>
+                
+                <p>На следующий день Артем действительно получил предложение о работе с тройной зарплатой. Но его пугало не это — его пугало, что отражение знало об этом заранее.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Встреча с психологом</h3>
+                <p>Артем обратился к психологу, доктору Петровой. После нескольких сеансов она выдвинула шокирующую теорию.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Доктор Петрова:</span> "Артем, то, что вы описываете, похоже на проявление вашего подсознания. Ваше отражение — это та часть вас, которая обладает доступом к информации, которую ваше сознание игнорирует."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Артем:</span> "Но как оно может знать будущее? Это невозможно!"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Доктор Петрова:</span> "Оно не знает будущее. Оно вычисляет его на основе мельчайших деталей, которые вы замечаете, но не осознаете. Мимика начальника, тон голоса в телефонном разговоре, новости в экономике — все это складывается в точные прогнозы."
+                </div>
+            </div>
+
+            <div class="mirror-text">
+                "Она близка к истине, но не вся правда. Я не просто твое подсознание. Я — твой потенциал. Тот, кем ты мог бы стать, если бы не страх."
+            </div>
+
+            <div class="story-section">
+                <h3>Эксперимент</h3>
+                <p>Доктор Петрова предложила провести эксперимент — попытаться установить контакт с отражением и узнать его природу.</p>
+                
+                <div class="mirror-dialogue">
+                    <div class="dialogue-time">Эксперимент, 15 апреля</div>
+                    <span class="character">АРТЕМ:</span> Кто ты? Что ты такое?<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> Я — это ты. Но не тот ты, которым ты являешься сейчас. Я — твой идеал. Тот, кто не боится рисковать, не сомневается, не оглядывается на мнение других.<br>
+                    <span class="character">АРТЕМ:</span> Почему ты появился только сейчас?<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> Я всегда был здесь. Ты просто не был готов меня увидеть. А теперь... теперь ты мне нужен.
+                </div>
+                
+                <p>Отражение объяснило, что оно хочет "выйти" из зеркала и жить собственной жизнью.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Борьба за идентичность</h3>
+                <p>Артем начал замечать, что иногда теряет контроль над своим телом. Его рука сама подписывала документы, его голос говорил слова, которые он не планировал говорить.</p>
+                
+                <div class="journal-entry">
+                    <strong>Критическая запись из дневника:</strong><br>
+                    "25 апреля. Сегодня я 'проснулся' за рулем машины в незнакомом районе. Я не помнил, как сел за руль, куда ехал и зачем. В зеркале заднего вида я увидел свое отражение — и оно улыбалось. Оно берет контроль. Я теряю себя."
+                </div>
+                
+                <p>Артем понял, что это не просто галлюцинация или психическое расстройство. Его отражение действительно становится независимым.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Решающая конфронтация</h3>
+                <p>В ночь на 1 мая Артем стоял перед зеркалом в решающей конфронтации.</p>
+                
+                <div class="mirror-dialogue">
+                    <div class="dialogue-time">00:00, 1 мая</div>
+                    <span class="character">АРТЕМ:</span> Я не позволю тебя заменить! Я — настоящий!<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> А что такое 'настоящий'? Тот, кто боится жить? Тот, кто годами топчется на месте? Я предлагаю тебе стать лучше, сильнее, успешнее.<br>
+                    <span class="character">АРТЕМ:</span> Но ценой потери себя?<br>
+                    <span class="reflection">ОТРАЖЕНИЕ:</span> Ты не теряешь себя. Ты находишь себя настоящего.
+                </div>
+                
+                <p>В этот момент Артем понял, что отражение не враг. Оно действительно было частью него — той частью, которую он годами подавлял.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Примирение и интеграция</h3>
+                <p>Вместо борьбы Артем предложил компромисс.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Артем:</span> "Хорошо. Ты — часть меня. Но давай не бороться, а объединиться. Ты будешь моим советником, моим внутренним голосом, но решения буду принимать я."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Отражение:</span> "Разумное предложение. Я согласен. Но помни — я всегда буду рядом. И иногда мои советы будут... настойчивыми."
+                </div>
+                
+                <p>С этого момента отражение перестало быть независимым. Оно стало внутренним голосом Артема — мудрым, иногда резким, но всегда точным.</p>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Каждый человек носит в себе множество версий самого себя. Мудрость не в том, чтобы выбрать одну, а в том, чтобы найти гармонию между ними."
+                </div>
+                <p>Артем научился жить в гармонии со своим "отражением". Его карьера пошла вверх, личная жизнь наладилась. Иногда, глядя в зеркало, он замечает легкую улыбку, которая появляется на его лице еще до того, как он сам решает улыбнуться. Но теперь это не пугает его. Он понял, что самые страшные монстры — не те, что смотрят на нас из зеркал, а те, что мешают нам принять все грани собственной личности. И иногда, чтобы стать цельным, нужно сначала признать, что ты состоишь из множества частей.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Диссоциативные расстройства идентичности являются реальным психиатрическим состоянием, при котором человек может ощущать наличие нескольких независимых личностей. В большинстве случаев это является механизмом защиты психики от тяжелых травм.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story4.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">👤</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">🔮</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">💭</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">🎭</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Раздвоение - Психологические ужасы',
+                    text: 'Прочитайте психологическую историю ужасов "Раздвоение" о потере идентичности и встрече с собственным отражением',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект для зеркального текста
+        function addMirrorEffect() {
+            const mirrorElements = document.querySelectorAll('.mirror-text');
+            mirrorElements.forEach(element => {
+                setInterval(() => {
+                    element.style.opacity = Math.random() * 0.3 + 0.7;
+                    element.style.transform = `scale(${Math.random() * 0.1 + 0.95})`;
+                }, 3000);
+            });
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект зеркала
+            addMirrorEffect();
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для диалогов с зеркалом
+        const mirrorDialogues = document.querySelectorAll('.mirror-dialogue');
+        mirrorDialogues.forEach((dialogue, index) => {
+            dialogue.style.opacity = '0';
+            dialogue.style.transform = 'translateX(-30px)';
+            dialogue.style.transition = 'all 0.8s ease';
+            
+            setTimeout(() => {
+                dialogue.style.opacity = '1';
+                dialogue.style.transform = 'translateX(0)';
+            }, 1500 + (index * 500));
+        });
+
+        // Эффект для предсказаний
+        const predictions = document.querySelectorAll('.prediction-box');
+        predictions.forEach(prediction => {
+            prediction.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(50, 205, 50, 0.3)';
+            });
+            
+            prediction.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Анимация разделения
+        const splitSides = document.querySelectorAll('.split-side');
+        setInterval(() => {
+            splitSides.forEach(side => {
+                side.style.transform = `translateY(${Math.random() * 5 - 2.5}px)`;
+            });
+        }, 2000);
+
+        // Эффект отражения для заголовка
+        const title = document.querySelector('.story-title');
+        if (title) {
+            title.classList.add('reflection-effect');
+        }
+    </script>
+</body>
+</html>

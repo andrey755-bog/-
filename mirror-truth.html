@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зеркало правды - Сказочные ужасы</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .mirror-text {
+            background: rgba(75, 0, 130, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #4B0082;
+            margin: 20px 0;
+            font-style: italic;
+            color: #D8BFD8;
+            text-align: center;
+        }
+        
+        .ancient-text {
+            background: rgba(139, 69, 19, 0.1);
+            padding: 15px;
+            border: 1px solid #8B4513;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Times New Roman', serif;
+            font-size: 1rem;
+            color: #D2B48C;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .reflection-description {
+            background: rgba(0, 0, 139, 0.1);
+            padding: 15px;
+            border-left: 3px solid #00008B;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+        
+        .mirror-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: shimmer 5s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .family-tree {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .tree-diagram {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            padding: 20px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            margin: 15px 0;
+            color: #D2B48C;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">ЗЕРКАЛО ПРАВДЫ</h1>
+            <div class="story-subtitle">По мотивам народных преданий</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: История содержит элементы мистики и может быть тревожной для чувствительных читателей
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Наследие предков</h3>
+                <p>Старинное зеркало в резной деревянной раме передавалось в семье Марии по женской линии уже семь поколений. С ним были связаны странные семейные предания, которые Мария всегда считала просто суевериями. Бабушка говорила, что зеркало показывает не отражение, а истинную сущность смотрящего.</p>
+                
+                <p>Когда бабушка умерла, Мария унаследовала зеркало. Она повесила его в своей спальне, считая его просто красивым антиквариатом. Но в первую же ночь в новом доме с зеркалом начали происходить странности.</p>
+            </div>
+
+            <div class="mirror-animation">
+                <i class="fas fa-mirror fa-4x" style="color: #4B0082;"></i>
+                <div style="margin-top: 10px; color: #666;">Зеркало помнит... и показывает правду...</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Первое откровение</h3>
+                <p>Проснувшись среди ночи, Мария подошла к зеркалу, чтобы поправить волосы. В полумраке комнаты ее отражение казалось странным — глаза были темнее, а у уголков губ застыла едва заметная улыбка, которой Мария точно не улыбалась.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Мария:</span> "Что за глупости... Просто игра света..."
+                </div>
+                
+                <p>Но когда она включила свет, отражение стало обычным. Мария решила, что ей просто показалось из-за усталости после переезда.</p>
+                
+                <p>На следующее утро, собираясь на работу, Мария снова посмотрела в зеркало. На этот раз она явно увидела, как ее отражение медленно подняло руку и помахало ей, в то время как сама Мария стояла неподвижно.</p>
+                
+                <div class="mirror-text">
+                    "Я — это ты. Но я — правдивая версия."
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Семейная тайна</h3>
+                <p>Испуганная Мария позвонила своей тете, которая знала больше о семейной истории. Та рассказала ей древнюю легенду.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Тетя Ольга:</span> "Это зеркало создала наша прапрабабка, которая была знахаркой. Она вложила в него часть своей души, чтобы оно помогало нашим женщинам видеть правду — о себе, о других, о мире."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Мария:</span> "Но почему оно показывает... другое отражение?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Тетя Ольга:</span> "Потому что оно показывает не внешность, а сущность. Ту, что скрыта глубоко внутри. Иногда это бывает болезненно."
+                </div>
+                
+                <p>Тетя объяснила, что каждая женщина в их роду должна была пройти "испытание зеркалом" — посмотреть в него в полнолуние и принять свою истинную природу.</p>
+            </div>
+
+            <div class="family-tree">
+                <h3>Родословная хранительниц зеркала</h3>
+                <div class="tree-diagram">
+                    Агафья (1790-1865) → Анфиса (1820-1890) → Пелагея (1850-1920)<br>
+                    ↓<br>
+                    Марфа (1880-1950) → Клавдия (1910-1980) → Галина (1940-2020)<br>
+                    ↓<br>
+                    Мария (1985-настоящее время)
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Ночь испытания</h3>
+                <p>Следующее полнолуние должно было наступить через три дня. Мария сомневалась, стоит ли ей проходить это испытание. Но любопытство и ощущение связи с предками перевесили страх.</p>
+                
+                <p>В ночь полнолуния Мария зажгла семь свечей, как советовала тетя, и встала перед зеркалом. Лунный свет падал прямо на зеркальную поверхность, создавая серебристое свечение.</p>
+                
+                <div class="ancient-text">
+                    "Записи из дневника Марии:<br>
+                    Полнолуние. Я стою перед зеркалом. Свечи горят ровным пламенем. В отражении я вижу себя, но... другую. Уверенную, сильную. Ее глаза горят внутренним светом. Она улыбается и протягивает руку..."
+                </div>
+                
+                <p>Отражение заговорило голосом, который был похож на голос Марии, но звучал мудрее и старше.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Отражение:</span> "Я — твоя истинная сущность. Та, кем ты могла бы стать, если бы не страх, не сомнения, не условности."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Мария:</span> "Что ты хочешь от меня?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Отражение:</span> "Я хочу, чтобы ты приняла меня. Мы — одно целое. Твоя сила — во мне. Твоя мудрость — во мне. Но ты отгородилась от этого стеной страха."
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Темная сторона</h3>
+                <p>Но испытание приняло неожиданный оборот. Вдруг отражение изменилось — глаза потемнели, черты лица исказились, и из зеркала послышался низкий, хриплый голос.</p>
+                
+                <div class="reflection-description">
+                    Сущность в зеркале была одновременно и Марией, и кем-то древним и голодным. Ее пальцы удлинились, превратившись в подобие когтей, а из спины выросли темные, похожие на дым, крылья.
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Сущность:</span> "А вот и я... Твоя теневая сторона. Та, что ты так старательно подавляла все эти годы."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Мария:</span> "Что ты такое?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Сущность:</span> "Я — твой гнев, твоя ревность, твое честолюбие. Все темное, что ты скрывала даже от себя. Но без меня ты неполноценна."
+                </div>
+                
+                <p>Мария поняла, что зеркало показывает не только светлую, но и темную сторону ее натуры. И чтобы обрести целостность, ей нужно принять обе.</p>
+            </div>
+
+            <div class="story-image">
+                <i class="fas fa-eye fa-3x" style="color: #666; margin-bottom: 10px;"></i>
+                <br>
+                "Истина, которую показывает зеркало, может быть как прекрасной, так и ужасающей"
+            </div>
+
+            <div class="story-section">
+                <h3>Принятие</h3>
+                <p>В ужасе Мария хотела отступить, но вспомнила слова тети: "Каждая из наших женщин проходила через это. Принятие себя — вот ключ."</p>
+                
+                <p>Собрав всю волю, Мария посмотрела на свое искаженное отражение и тихо сказала:</p>
+                
+                <div class="dialogue">
+                    <span class="character">Мария:</span> "Я принимаю тебя. Ты — часть меня. Без тебя я не цельная."
+                </div>
+                
+                <p>В тот же момент искаженное отражение начало меняться. Черты лица смягчились, крылья исчезли, но в глазах осталась глубокая мудрость и сила. Теперь в зеркале стояла целостная Мария — и светлая, и темная стороны в гармонии.</p>
+                
+                <div class="mirror-text">
+                    "Теперь ты готова. Теперь ты настоящая."
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Новая жизнь</h3>
+                <p>После ночи испытания Мария изменилась. Она стала увереннее в себе, начала принимать решения, которые раньше казались ей слишком смелыми. Она оставила нелюбимую работу и открыла небольшой бизнес, о котором всегда мечтала.</p>
+                
+                <p>Зеркало больше не показывало искаженных отражений. Теперь, глядя в него, Мария видела себя — настоящую, целостную, сильную. Но иногда, в лунные ночи, она замечала в своих глазах отблеск той древней мудрости, которую обрела благодаря зеркалу.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Мария:</span> "Спасибо, бабушка. Спасибо всем нашим женщинам. Вы дали мне самый ценный подарок — себя настоящую."
+                </div>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Самая страшная правда — это та, что мы скрываем от самих себя. Но приняв ее, мы обретаем настоящую силу."
+                </div>
+                <p>Мария стала последней хранительницей зеркала правды. Она знала, что когда-нибудь передаст его своей дочери, если та родится, и поможет ей пройти тот же путь самопознания. А зеркало продолжало молчаливо хранить тайны семи поколений женщин, готовое открыть правду следующей хранительнице.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Во многих культурах зеркала считаются порталами в иные миры или инструментами для самопознания. Архетип "зеркала души" встречается в мифологии и фольклоре по всему миру.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story2.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">👁️</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">🔮</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">🌕</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">📜</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Зеркало правды - Сказочные ужасы',
+                    text: 'Прочитайте мистическую историю "Зеркало правды" о самопознании и принятии своей истинной сущности',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект мерцания зеркала
+        function addMirrorEffect() {
+            const mirrorElements = document.querySelectorAll('.mirror-text');
+            mirrorElements.forEach(element => {
+                setInterval(() => {
+                    element.style.opacity = Math.random() * 0.3 + 0.7;
+                    element.style.transform = `scale(${Math.random() * 0.1 + 0.95})`;
+                }, 3000);
+            });
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект зеркала
+            addMirrorEffect();
+        });
+
+        // Эффект для древних текстов
+        const ancientTexts = document.querySelectorAll('.ancient-text');
+        ancientTexts.forEach(text => {
+            text.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(139, 69, 19, 0.3)';
+            });
+            
+            text.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для описания отражения
+        const reflectionDesc = document.querySelector('.reflection-description');
+        if (reflectionDesc) {
+            reflectionDesc.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                this.style.boxShadow = '0 0 20px rgba(0, 0, 139, 0.3)';
+            });
+            
+            reflectionDesc.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        }
+    </script>
+</body>
+</html>

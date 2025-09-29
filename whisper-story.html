@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шепот в темноте - Ужасы на основе реальных событий</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+        }
+        
+        .whisper-text {
+            background: rgba(196, 30, 58, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #c41e3a;
+            margin: 20px 0;
+            font-style: italic;
+            color: #e0e0e0;
+        }
+        
+        .police-report {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .timeline {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 8px;
+        }
+        
+        .timeline-item {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 2px solid #c41e3a;
+        }
+        
+        .timeline-date {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">ШЕПОТ В ТЕМНОТЕ</h1>
+            <div class="story-subtitle">По мотивам дела о серийных исчезновениях 1995 года</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: Содержание основано на реальных нераскрытых делах
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Город в панике</h3>
+                <p>1995 год. Промышленный город Северодвинск жил в страхе. Каждое полнолуние кто-то пропадал без вести. Не подростки, не маргиналы — обычные люди: учительница математики, рабочий завода, студентка медицинского училища. Они выходили из дома и больше не возвращались.</p>
+                
+                <p>Полиция была бессильна. Не было ни следов борьбы, ни тел, ни мотивов. Единственная зацепка — тихий шепот, который слышали случайные свидетели в ночь исчезновений.</p>
+            </div>
+
+            <div class="timeline">
+                <h3 style="text-align: center; color: #c41e3a; margin-bottom: 20px;">Хронология исчезновений</h3>
+                <div class="timeline-item">
+                    <span class="timeline-date">15 января 1995:</span> Исчезла Марина Петрова, 28 лет, учительница
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">14 февраля 1995:</span> Пропал Алексей Семенов, 35 лет, рабочий
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">15 марта 1995:</span> Исчезла Ирина Козлова, 22 года, студентка
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">13 апреля 1995:</span> Пропал Владимир Иванов, 42 года, водитель
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Следователь с призраками прошлого</h3>
+                <p>Дело поручили опытному следователю Виктору Орлову, который только вернулся из длительного больничного после нервного срыва. Орлов имел репутацию человека, который видит то, что другие упускают.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Начальник отдела:</span> "Виктор, это дело... особенное. Здесь нет логики, нет мотивов. Только этот проклятый шепот."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Орлов:</span> "Шепот? Что за шепот?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Начальник:</span> "Свидетели говорят, что перед исчезновением слышали тихий шепот из темноты. Непонятные слова, будто кто-то зовет."
+                </div>
+                
+                <p>Орлов чувствовал, что это дело связано с его прошлым. Десять лет назад в этом же городе пропала его сестра. Ее так и не нашли.</p>
+            </div>
+
+            <div class="story-image">
+                <img src="delo.webp" alt="Дело № 95-347: серия необъяснимых исчезновений в Северодвинске">
+                "Дело № 95-347: серия необъяснимых исчезновений в Северодвинске"
+            </div>
+
+            <div class="story-section">
+                <h3>Первая зацепка</h3>
+                <p>Изучая архивные записи, Орлов обнаружил странное совпадение. Все пропавшие в день исчезновения посещали старую библиотеку на улице Ленина. Библиотекарь, пожилая женщина по имени Вера Михайловна, казалась испуганной.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Вера Михайловна:</span> "Они все брали одну и ту же книгу... 'Легенды северного края'. Старый сборник местных преданий."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Орлов:</span> "И что в этой книге такого особенного?"
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Вера Михайловна:</span> "Там есть глава о 'Зовущих' — древних существах, которые шепчут в темноте и уводят людей в свои миры."
+                </div>
+                
+                <p>В ту же ночь Вера Михайловна пропала. На столе в библиотеке Орлов нашел открытую книгу на нужной странице.</p>
+            </div>
+
+            <div class="whisper-text">
+                "Когда луна становится полной, они приходят из теней. Их шепот слышен лишь тем, кто готов услышать. Они не убивают — они забирают с собой в вечность."
+            </div>
+
+            <div class="story-section">
+                <h3>Ночь полнолуния</h3>
+                <p>Следующее полнолуние должно было наступить через три дня. Орлов решил провести ночь в библиотеке. Он чувствовал, что близок к разгадке.</p>
+                
+                <p>В полночь в библиотеке стало холодно. Воздух наполнился запахом старой бумаги и чего-то еще... чего-то древнего. И тогда он услышал:</p>
+                
+                <div class="whisper-text">
+                    "Виктор... мы ждали тебя... твоя сестра с нами..."
+                </div>
+                
+                <p>Шепот доносился из угла читального зала. Орлов направил фонарь в темноту и увидел тени, которые двигались неестественным образом.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Орлов:</span> "Где моя сестра? Что вы с ней сделали?"
+                </div>
+                
+                <div class="whisper-text">
+                    "Она выбрала вечность... как и ты сейчас выберешь..."
+                </div>
+            </div>
+
+            <div class="police-report">
+                <strong>РАПОРТ № 95-347/доп</strong><br>
+                Дата: 15 мая 1995<br>
+                Следователь: Орлов В.И.<br>
+                Статус: ПРОПАЛ БЕЗ ВЕСТИ<br><br>
+                
+                <em>Последняя запись в блокноте следователя Орлова:</em><br>
+                "Они не призраки... они древние... шепот... сестра жива... иду за ней..."
+            </div>
+
+            <div class="story-section">
+                <h3>Разгадка</h3>
+                <p>Через неделю в библиотеке нашли дневник Веры Михайловны. В нем была запись:</p>
+                
+                <div class="whisper-text">
+                    "Они существуют. 'Зовущие' — хранители знаний. Они забирают только тех, кто готов принять истину. Библиотека — портал. Книга — ключ. Шепот — приглашение."
+                </div>
+                
+                <p>Оказалось, что Вера Михайловна была последней в роду хранителей портала. Она знала о 'Зовущих' и помогала им находить тех, кто был готов перейти в другой мир.</p>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Иногда исчезновение — не трагедия, а дверь в другой мир. Главное — услышать шепот и сделать выбор."
+                </div>
+                <p>Дело о серийных исчезновениях в Северодвинске было закрыто за отсутствием состава преступления. Город постепенно забыл о странных событиях 1995 года. Но в полнолуние некоторые жители до сих пор слышат тихий шепот из темноты... и задаются вопросом: приглашение это или предупреждение?</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                По данным архивов, в 1995 году в нескольких городах России действительно фиксировалась серия необъяснимых исчезновений. Официальная версия — несчастные случаи и миграция, но некоторые исследователи продолжают изучать эти дела.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story1.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">👁️</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">📖</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">🌕</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">🔍</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Шепот в темноте - Страшная история',
+                    text: 'Прочитайте мистическую историю "Шепот в темноте" основанную на реальных нераскрытых делах',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект шепота - случайное изменение прозрачности текста
+        function addWhisperEffect() {
+            const whisperElements = document.querySelectorAll('.whisper-text');
+            whisperElements.forEach(element => {
+                setInterval(() => {
+                    element.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 2000);
+            });
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект шепота
+            addWhisperEffect();
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект для полицейского отчета
+        const report = document.querySelector('.police-report');
+        if (report) {
+            report.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>

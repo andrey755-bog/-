@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Последний звонок - Ужасы на основе реальных событий</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        .story-title {
+            font-size: 2.5rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+        }
+        
+        .story-subtitle {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .story-warning {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+            margin: 20px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .story-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid #333;
+        }
+        
+        .story-section h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .dialogue {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.5);
+            border-left: 3px solid #555;
+            font-style: italic;
+        }
+        
+        .character {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .story-image {
+            text-align: center;
+            margin: 30px 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .story-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+        }
+        
+        .phone-call {
+            background: rgba(196, 30, 58, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #c41e3a;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .call-time {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .caller {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .transcript {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .story-ending {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #151515);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .ending-quote {
+            font-size: 1.2rem;
+            color: #c41e3a;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background: #ff2e4d;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button i {
+            margin: 0 5px;
+        }
+        
+        .timeline {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 8px;
+        }
+        
+        .timeline-item {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 2px solid #c41e3a;
+        }
+        
+        .timeline-date {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        .phone-effect {
+            text-align: center;
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes phone-ring {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        .ringing {
+            animation: phone-ring 0.5s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .story-content {
+                font-size: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="story1.html" class="nav-link">Реальные ужасы</a>
+                <a href="story2.html" class="nav-link">Сказочные ужасы</a>
+                <a href="story3.html" class="nav-link">Городские легенды</a>
+                <a href="story4.html" class="nav-link">Психологические ужасы</a>
+            </nav>
+        </header>
+        
+        <div class="story-header">
+            <h1 class="story-title">ПОСЛЕДНИЙ ЗВОНОК</h1>
+            <div class="story-subtitle">История, основанная на реальных событиях</div>
+            <div class="story-warning">
+                <i class="fas fa-exclamation-triangle"></i> 
+                Предупреждение: Содержание может вызвать тревогу у чувствительных читателей
+            </div>
+        </div>
+
+        <div class="story-content">
+            <div class="story-section">
+                <h3>Пролог: Три часа ночи</h3>
+                <p>Телефонный звонок раздался в три часа ночи. Резкий, настойчивый звук разорвал тишину спальни. Сергей с трудом открыл глаза, посмотрел на светящиеся цифры будильника: 3:07.</p>
+                
+                <p>"Кто звонит в такое время?" — промелькнуло в голове. Он потянулся к телефону на тумбочке. На дисплее горел незнакомый номер.</p>
+            </div>
+
+            <div class="phone-effect">
+                <i class="fas fa-phone fa-4x ringing" style="color: #c41e3a;"></i>
+                <div style="margin-top: 10px; color: #666;">Звонок... 3:07 ночи...</div>
+            </div>
+
+            <div class="story-section">
+                <h3>Голос из прошлого</h3>
+                <p>Сергей поднес трубку к уху. Из нее доносилось странное шипение, будто связь была очень плохой.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">3:07:15</div>
+                    <span class="caller">СЕРГЕЙ:</span> Алло? Кто это?
+                </div>
+                
+                <div class="phone-call">
+                    <div class="call-time">3:07:20</div>
+                    <span class="caller">ГОЛОС:</span> Сережа... это я...
+                </div>
+                
+                <p>Сергей замер. Голос был до боли знакомым. Голос его отца, который умер от сердечного приступа неделю назад.</p>
+                
+                <div class="phone-call">
+                    <div class="call-time">3:07:25</div>
+                    <span class="caller">СЕРГЕЙ:</span> Папа?.. Но как?..
+                </div>
+                
+                <div class="phone-call">
+                    <div class="call-time">3:07:30</div>
+                    <span class="caller">ГОЛОС:</span> Слушай внимательно... У тебя мало времени...
+                </div>
+            </div>
+
+            <div class="story-section">
+                <h3>Предупреждение</h3>
+                <p>Голос отца звучал странно — отдаленно, будто из глубокого колодца. Но интонации, манера речи — все было точь-в-точь как при жизни.</p>
+                
+                <div class="transcript">
+                    <strong>РАСШИФРОВКА РАЗГОВОРА (фрагмент):</strong><br><br>
+                    <strong>ОТЕЦ:</strong> Завтра не садись в семичасовой автобус...<br>
+                    <strong>СЕРГЕЙ:</strong> Почему? Я же всегда на нем еду на работу...<br>
+                    <strong>ОТЕЦ:</strong> Не важно почему... Просто не садись... И проверь газ в квартире...<br>
+                    <strong>СЕРГЕЙ:</strong> Пап, что происходит? Ты же...<br>
+                    <strong>ОТЕЦ:</strong> Знаю... Но это мой последний звонок... Они дают мне только один шанс...
+                </div>
+                
+                <p>Разговор длился всего три минуты. В 3:10 связь прервалась. Сергей сидел на кровати в полном оцепенении, не в силах пошевелиться.</p>
+            </div>
+
+            <div class="story-image">
+                <img src="pam.jpg" alt="Памятник на могиле отца с датой 15 октября 2023">
+                "Дата на памятнике: 15 октября 2023 - неделя с момента похорон"
+            </div>
+
+            <div class="story-section">
+                <h3>Следующий день</h3>
+                <p>Утром Сергей чувствовал себя разбитым. Ночной звонок казался кошмарным сном, но запись в журнале вызовов подтверждала: звонок был. Правда, номер определялся как "неизвестный".</p>
+                
+                <p>Вспомнив слова отца, Сергей действительно обнаружил, что конфорка на плите была чуть приоткрыта. Легкий запах газа витал в воздухе.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Сергей:</span> "Не может быть... Это просто совпадение..."
+                </div>
+                
+                <p>Но когда он вышел на остановку и увидел подъезжающий семичасовой автобус, по спине пробежали мурашки. Что-то заставило его остаться.</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Катастрофа</h3>
+                <p>Через пятнадцать минут после отправления автобуса на телефон Сергея начали сыпаться новостные уведомления. На трассе произошло страшное ДТП — автобус столкнулся с фурой. Погибли все пассажиры.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">7:00:</span> Автобус №107 отправился с остановки
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">7:12:</span> Столкновение с фурой на 15-м километре трассы
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">7:15:</span> Прибытие экстренных служб
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">7:30:</span> Подтверждена гибель всех 23 пассажиров
+                    </div>
+                </div>
+                
+                <p>Сергей понял, что ночной звонок спас ему жизнь. Но кто или что стояло за этим?</p>
+            </div>
+
+            <div class="story-section">
+                <h3>Расследование</h3>
+                <p>Сергей обратился в телефонную компанию, чтобы выяснить происхождение звонка. Результат шокировал: согласно их данным, звонок в 3:07 ночи вообще не поступал на его номер.</p>
+                
+                <div class="dialogue">
+                    <span class="character">Оператор:</span> "Возможно, у вас глюкнул телефон. Иногда такое бывает с новыми моделями."
+                </div>
+                
+                <div class="dialogue">
+                    <span class="character">Сергей:</span> "Но я же слышал голос! Я разговаривал!"
+                </div>
+                
+                <p>Тогда Сергей пошел на кладбище к могиле отца. И там его ждал новый сюрприз.</p>
+            </div>
+
+            <div class="story-image">
+                <img src="mobil.jpg" alt="Старый мобильный телефон, похороненный вместе с отцом">
+                "Старый мобильный телефон отца был похоронен вместе с ним - по его просьбе"
+            </div>
+
+            <div class="story-section">
+                <h3>Объяснение</h3>
+                <p>На могиле отца лежал старый бумажный блокнот, который Сергей не заметил во время похорон. В нем была всего одна запись:</p>
+                
+                <div class="transcript">
+                    "Сыну. Если читаешь это, значит, мой план сработал. Я знал, что умру скоро. Врачи скрывали, но я чувствовал. Устроил все так, чтобы мой телефон похоронили со мной. Договорился с одним человеком... Он позвонит тебе от моего имени. Спасет тебя. Прости за обман. Любящий тебя отец."
+                </div>
+                
+                <p>Оказалось, что отец, зная о своей скорой смерти, договорился с бывшим коллегой-актером имитировать звонок. Он изучил расписание Сергея и знал об изношенных тормозах автобуса, о чем пытался предупредить власти, но его не слушали.</p>
+            </div>
+
+            <div class="story-ending">
+                <div class="ending-quote">
+                    "Иногда любовь сильнее смерти. Даже если для спасения нужна небольшая ложь."
+                </div>
+                <p>Сергей так и не нашел того актера — тот уехал из города сразу после звонка. Но каждый год в день смерти отца, в три часа ночи, телефон Сергея звонит с неизвестного номера. И хотя Сергей никогда не поднимает трубку, он знает: это напоминание о том, что любовь отца продолжает защищать его даже после смерти.</p>
+            </div>
+
+            <div class="story-warning">
+                <i class="fas fa-info-circle"></i> 
+                Существуют документально зафиксированные случаи, когда люди получали "посмертные" звонки от близких. Большинство из них имеют рациональное объяснение, но некоторые остаются загадкой для науки.
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="story1.html" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Назад к списку историй
+                </a>
+                <a href="index.html" class="nav-button">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="nav-button" onclick="shareStory()">
+                    <i class="fas fa-share"></i> Поделиться историей
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Сборник страшных историй. Читайте на свой страх и риск!</p>
+        </footer>
+    </div>
+
+    <!-- Добавляем плавающие элементы для атмосферы -->
+    <div class="floating-ghost" style="top: 10%; left: 5%;">📞</div>
+    <div class="floating-ghost" style="top: 20%; left: 90%;">⏰</div>
+    <div class="floating-ghost" style="top: 80%; left: 10%;">🚌</div>
+    <div class="floating-ghost" style="top: 70%; left: 85%;">⚰️</div>
+
+    <script>
+        // Функция для кнопки "Поделиться"
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Последний звонок - Страшная история',
+                    text: 'Прочитайте трогательную историю "Последний звонок" о звонке с того света',
+                    url: window.location.href
+                })
+                .then(() => console.log('Успешный шаринг'))
+                .catch((error) => console.log('Ошибка шаринга', error));
+            } else {
+                alert('Скопируйте ссылку для того чтобы поделиться историей: ' + window.location.href);
+            }
+        }
+
+        // Эффект звонящего телефона
+        function startPhoneEffect() {
+            const phoneIcon = document.querySelector('.fa-phone');
+            let ringCount = 0;
+            
+            const ringInterval = setInterval(() => {
+                phoneIcon.classList.toggle('ringing');
+                ringCount++;
+                
+                if (ringCount >= 6) { // Звоним 3 раза
+                    clearInterval(ringInterval);
+                    phoneIcon.classList.remove('ringing');
+                    phoneIcon.style.color = '#666'; // Меняем цвет на "выключенный"
+                }
+            }, 1000);
+        }
+
+        // Добавляем эффект постепенного появления текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const paragraphs = document.querySelectorAll('.story-content p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                p.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Эффект для заголовков
+            const headings = document.querySelectorAll('.story-section h3');
+            headings.forEach((h3, index) => {
+                h3.style.opacity = '0';
+                h3.style.transform = 'translateX(-20px)';
+                h3.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    h3.style.opacity = '1';
+                    h3.style.transform = 'translateX(0)';
+                }, 500 + (index * 150));
+            });
+
+            // Запускаем эффект телефона через 2 секунды
+            setTimeout(startPhoneEffect, 2000);
+        });
+
+        // Эффект для телефонных разговоров
+        const phoneCalls = document.querySelectorAll('.phone-call');
+        phoneCalls.forEach((call, index) => {
+            call.style.opacity = '0';
+            call.style.transform = 'translateX(-30px)';
+            call.style.transition = 'all 0.8s ease';
+            
+            setTimeout(() => {
+                call.style.opacity = '1';
+                call.style.transform = 'translateX(0)';
+            }, 1500 + (index * 500));
+        });
+
+        // Добавляем случайное мерцание для создания атмосферы
+        setInterval(() => {
+            const ghosts = document.querySelectorAll('.floating-ghost');
+            ghosts.forEach(ghost => {
+                if (Math.random() > 0.7) {
+                    ghost.style.opacity = Math.random() * 0.3 + 0.1;
+                }
+            });
+        }, 1000);
+
+        // Эффект при наведении на транскрипты
+        const transcripts = document.querySelectorAll('.transcript');
+        transcripts.forEach(transcript => {
+            transcript.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            transcript.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
